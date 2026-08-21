@@ -1,0 +1,49 @@
+# Betting Market Efficiency Study — default configuration
+
+league:
+  # football-data.co.uk division code (E0 = English Premier League)
+  football_data_code: "E0"
+  # The Odds API sport key
+  odds_api_sport: "soccer_epl"
+  name: "English Premier League"
+
+dates:
+  # Historical backtest window (football-data.co.uk seasons)
+  start_season: "2020-21"
+  end_season: "2024-25"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  storage: "parquet"  # "parquet" or "sqlite"
+  sqlite_path: "data/processed/betting_study.db"
+
+odds:
+  # Preferred bookmaker column prefix in football-data.co.uk CSVs
+  bookmaker_prefix: "B365"
+  # Realistic additional vig applied in backtest (fraction, e.g. 0.05 = 5%)
+  execution_vig: 0.05
+
+model:
+  # Dixon-Coles time-decay factor (xi); 0 disables decay
+  time_decay_xi: 0.002
+  # Maximum goals to enumerate in score matrix
+  max_goals: 10
+  # Minimum matches per team before including in walk-forward window
+  min_team_matches: 5
+
+value_bets:
+  # Minimum edge (model prob - market prob) to flag a bet
+  edge_threshold: 0.05
+  # Fractional Kelly multiplier (e.g. 0.25 = quarter Kelly)
+  kelly_fraction: 0.25
+  # Maximum stake as fraction of bankroll per bet
+  max_stake_fraction: 0.05
+
+backtest:
+  initial_bankroll: 1000.0
+  # Walk-forward refit frequency in match-days (28 ≈ monthly)
+  refit_every_n_days: 28
+
+output:
+  dir: "outputs"

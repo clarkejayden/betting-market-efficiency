@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "betting-market-efficiency"
+version = "0.1.0"
+description = "Study comparing bookmaker-implied probabilities against a Dixon-Coles model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "requests>=2.28",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7",
+    "pyarrow>=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+run-study = "scripts.run_study:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data*", "models*", "analysis*", "backtest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
