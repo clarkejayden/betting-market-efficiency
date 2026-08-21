@@ -4,6 +4,8 @@ A research project that compares bookmaker-implied probabilities against a Dixon
 
 **Disclaimer:** This project is for research and educational purposes only. It is **not financial advice**. Sports betting involves real monetary risk and may be illegal in your jurisdiction.
 
+See [docs/preliminary_results.md](docs/preliminary_results.md) for initial EPL backtest findings.
+
 ## What it does
 
 1. Downloads historical match results and closing odds from [football-data.co.uk](https://www.football-data.co.uk)
@@ -19,6 +21,7 @@ A research project that compares bookmaker-implied probabilities against a Dixon
 ```
 betting-market-efficiency/
 ├── config.yaml           # League, dates, thresholds, Kelly settings
+├── docs/                 # Research notes and findings
 ├── data/                 # Data ingestion and storage
 ├── models/               # De-vig, Dixon-Coles, Kelly, metrics
 ├── analysis/             # Calibration plots and scoring reports

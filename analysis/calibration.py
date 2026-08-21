@@ -17,7 +17,7 @@ def calibration_buckets(
     """
     Bin predicted probabilities and compute observed frequency per bin.
 
-    predicted: probability of the realized outcome class
+    predicted: probability of the event occurring
     outcomes: binary 1 if event occurred, 0 otherwise (same length)
     """
     predicted = np.asarray(predicted, dtype=float)
@@ -106,13 +106,19 @@ def build_outcome_probability_frame(
     prob_cols: tuple[str, str, str],
 ) -> tuple[np.ndarray, np.ndarray]:
     """
-    Extract (predicted_prob_of_realized_outcome, realized_binary_vector)
-    for multiclass 1X2 predictions.
+    Expand 1X2 predictions into binary calibration rows.
+
+    Each match contributes three rows (home/draw/away). For each row,
+    predicted is P(outcome) and realized is 1 if that outcome occurred else 0.
     """
     class_map = {"H": 0, "D": 1, "A": 2}
     probs = df[list(prob_cols)].to_numpy(dtype=float)
     class_idx = df["result"].map(class_map).to_numpy(dtype=int)
 
-    predicted_for_class = probs[np.arange(len(df)), class_idx]
-    realized = np.ones(len(df), dtype=float)
-    return predicted_for_class, realized
+    n_matches = len(df)
+    predicted = probs.reshape(n_matches * 3)
+    realized = np.zeros(n_matches * 3, dtype=float)
+    for outcome_idx in range(3):
+        realized[outcome_idx::3] = (class_idx == outcome_idx).astype(float)
+
+    return predicted, realized
